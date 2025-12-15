@@ -1,10 +1,20 @@
 import {useEffect, useState} from "react";
 import {Link, useLocation, useNavigate} from "react-router-dom";
+import useAuth from "../hooks/useAuth";
 
 export const Login = () => {
     const location = useLocation();
     const [reason] = useState(() => location.state?.reason?.message);
+    const {login, loginError, result} = useAuth();
+    const [form, setForm] = useState({email: "", password: ""});
     const navigate = useNavigate();
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        await login(form);
+    };
+    if (result) {
+        navigate("/dashboard");
+    }
     useEffect(() => {
         if (reason) {
             navigate(location.pathname, {replace: true});
@@ -17,13 +27,36 @@ export const Login = () => {
                     <div className="card-body p-5">
                         {reason && <div className="alert alert-danger">{reason}</div>}
                         <h2 className="text-center text-primary fw-bold mb-4">Login Sistem</h2>
-                        <form>
+                        {loginError && (
+                            <div className="alert alert-danger">
+                                <ul>
+                                    {loginError.error.map((el, index) => {
+                                        return <li key={index}>{el.msg}</li>;
+                                    })}
+                                </ul>
+                            </div>
+                        )}
+                        <form onSubmit={handleSubmit}>
                             <div className="form-floating mb-3">
-                                <input type="email" className="form-control" placeholder="Email" />
+                                <input
+                                    type="email"
+                                    name="email"
+                                    onChange={(e) => setForm((prev) => ({...prev, [e.target.name]: e.target.value}))}
+                                    className="form-control"
+                                    placeholder="Email"
+                                    required={true}
+                                />
                                 <label>Email</label>
                             </div>
                             <div className="form-floating mb-4">
-                                <input type="password" className="form-control" placeholder="Password" />
+                                <input
+                                    type="password"
+                                    required={true}
+                                    name="password"
+                                    onChange={(e) => setForm((prev) => ({...prev, [e.target.name]: e.target.value}))}
+                                    className="form-control"
+                                    placeholder="Password"
+                                />
                                 <label>Password</label>
                             </div>
                             <button className="btn btn-primary w-100 py-3 fw-semibold">Masuk</button>

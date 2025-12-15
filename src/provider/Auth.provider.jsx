@@ -7,9 +7,10 @@ export default function AuthProvider({children}) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [regisError,setRegisError] = useState("");
+    const [regisError, setRegisError] = useState("");
+    const [loginError, setLoginError] = useState("");
     const api = import.meta.env.VITE_BACKEND_API;
-    const [result,setResult] = useState(false);
+    const [result, setResult] = useState(false);
     useEffect(() => {
         const checkMe = async () => {
             try {
@@ -25,19 +26,40 @@ export default function AuthProvider({children}) {
         checkMe();
     }, []);
 
-    const register = async(payload)=>{
+    // untuk register
+    const register = async (payload) => {
         try {
-            await axios.post(`${api}/api/auth/register`,payload)
-            setResult(true)
+            await axios.post(`${api}/api/auth/register`, payload);
+            setResult(true);
         } catch (error) {
-            setRegisError(error.response.data)
-        }finally{
-            setLoading(false)
+            setRegisError(error.response.data);
+        } finally {
+            setLoading(false);
         }
-    }
+    };
+
+    // untuk login
+    const login = async (payload) => {
+        try {
+            const res = await axios.post(`${api}/api/auth/login`, payload, {withCredentials: true});
+            setUser(res.data);
+            setResult(true);
+        } catch (error) {
+            setLoginError(error.response.data);
+            setUser(null);
+            setResult(false);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     if (loading) {
         return <Loading />;
     }
 
-    return <authContext.Provider value={{user, error,result,register,regisError}}>{children}</authContext.Provider>;
+    return (
+        <authContext.Provider value={{user, error, result, register, regisError, login, loginError}}>
+            {children}
+        </authContext.Provider>
+    );
 }
