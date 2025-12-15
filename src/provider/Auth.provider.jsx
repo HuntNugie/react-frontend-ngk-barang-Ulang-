@@ -7,7 +7,9 @@ export default function AuthProvider({children}) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [regisError,setRegisError] = useState("");
     const api = import.meta.env.VITE_BACKEND_API;
+    const [result,setResult] = useState(false);
     useEffect(() => {
         const checkMe = async () => {
             try {
@@ -23,9 +25,19 @@ export default function AuthProvider({children}) {
         checkMe();
     }, []);
 
+    const register = async(payload)=>{
+        try {
+            await axios.post(`${api}/api/auth/register`,payload)
+            setResult(true)
+        } catch (error) {
+            setRegisError(error.response.data)
+        }finally{
+            setLoading(false)
+        }
+    }
     if (loading) {
         return <Loading />;
     }
 
-    return <authContext.Provider value={{user, error}}>{children}</authContext.Provider>;
+    return <authContext.Provider value={{user, error,result,register,regisError}}>{children}</authContext.Provider>;
 }

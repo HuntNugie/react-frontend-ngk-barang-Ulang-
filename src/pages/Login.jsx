@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {useLocation, useNavigate} from "react-router-dom";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 
 export const Login = () => {
     const location = useLocation();
@@ -30,10 +30,10 @@ export const Login = () => {
                         </form>
                         <div className="text-center mt-4">
                             <span className="text-secondary">Belum punya akun?</span>
-                            <a href="#register" className="text-decoration-none text-primary fw-semibold">
+                            <Link to="/register" className="text-decoration-none text-primary fw-semibold">
                                 {" "}
                                 Daftar
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
