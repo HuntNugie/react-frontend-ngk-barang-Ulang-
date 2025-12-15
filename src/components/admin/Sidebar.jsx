@@ -1,4 +1,25 @@
+import {useState} from "react";
+import useAuth from "../../hooks/useAuth";
+import {Loading} from "../Loading";
+import {useNavigate} from "react-router-dom";
+
 export const Sidebar = () => {
+    const {logout} = useAuth();
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+    const handleKlik = async (e) => {
+        e.preventDefault();
+        try {
+            setLoading(true);
+            await logout();
+            navigate("/login", {replace: true});
+        } finally {
+            setLoading(false);
+        }
+    };
+    if (loading) {
+        return <Loading />;
+    }
     return (
         <div className="offcanvas offcanvas-start bg-primary text-white" tabIndex={-1} id="sidebar">
             <div className="offcanvas-header">
@@ -16,7 +37,9 @@ export const Sidebar = () => {
                         data-bs-toggle="offcanvas"
                         data-bs-target="#sidebar"
                     >
-                        <button className="btn btn-danger">Logout</button>
+                        <button onClick={handleKlik} className="btn btn-danger">
+                            Logout
+                        </button>
                     </li>
                 </ul>
             </div>

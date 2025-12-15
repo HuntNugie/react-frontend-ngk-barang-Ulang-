@@ -53,12 +53,22 @@ export default function AuthProvider({children}) {
         }
     };
 
+    // untuk logout
+    const logout = async () => {
+        try {
+            await axios.post(`${api}/api/auth/logout`, {}, {withCredentials: true});
+            setResult(true);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     if (loading) {
         return <Loading />;
     }
 
     return (
-        <authContext.Provider value={{user, error, result, register, regisError, login, loginError}}>
+        <authContext.Provider value={{user, error, result, register, regisError, login, loginError,logout}}>
             {children}
         </authContext.Provider>
     );

@@ -6,11 +6,18 @@ export const Login = () => {
     const location = useLocation();
     const [reason] = useState(() => location.state?.reason?.message);
     const {login, loginError, result} = useAuth();
+    const [loading,setLoading] = useState(false);
+
     const [form, setForm] = useState({email: "", password: ""});
     const navigate = useNavigate();
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await login(form);
+        try {
+            setLoading(true)
+            await login(form);
+        } finally {
+            setLoading(false)
+        }
     };
     if (result) {
         navigate("/dashboard");
@@ -59,7 +66,8 @@ export const Login = () => {
                                 />
                                 <label>Password</label>
                             </div>
-                            <button className="btn btn-primary w-100 py-3 fw-semibold">Masuk</button>
+                            
+                            {loading ? (<button className="btn btn-primary w-100 py-3 fw-semibold" disabled={true}>tunggu sebentar</button>) : (<button className="btn btn-primary w-100 py-3 fw-semibold">Masuk</button>)}
                         </form>
                         <div className="text-center mt-4">
                             <span className="text-secondary">Belum punya akun?</span>
