@@ -1,9 +1,21 @@
+import {useEffect, useState} from "react";
+import {useLocation, useNavigate} from "react-router-dom";
+
 export const Login = () => {
+    const location = useLocation();
+    const [reason] = useState(() => location.state?.reason?.message);
+    const navigate = useNavigate();
+    useEffect(() => {
+        if (reason) {
+            navigate(location.pathname, {replace: true});
+        }
+    }, [location.state]);
     return (
         <>
             <div className="col-lg-5">
                 <div className="card shadow-lg border-0 rounded-4">
                     <div className="card-body p-5">
+                        {reason && <div className="alert alert-danger">{reason}</div>}
                         <h2 className="text-center text-primary fw-bold mb-4">Login Sistem</h2>
                         <form>
                             <div className="form-floating mb-3">

@@ -4,6 +4,7 @@ import {Login} from "./pages/Login";
 import {Register} from "./pages/Register";
 import {ProtectedLayout} from "./layout/Protected.layout";
 import {Dashboard} from "./pages/Dashboard";
+import ProtectedRoute from "./routes/Protected.route";
 
 function App() {
     return (
@@ -13,7 +14,13 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
             </Route>
-            <Route element={<ProtectedLayout />}>
+            <Route
+                element={
+                    <ProtectedRoute>
+                        <ProtectedLayout />
+                    </ProtectedRoute>
+                }
+            >
                 <Route path="/dashboard" element={<Dashboard />} />
             </Route>
         </Routes>
