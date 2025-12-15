@@ -1,0 +1,31 @@
+export const Login = () => {
+    return (
+        <>
+            <div className="col-lg-5">
+                <div className="card shadow-lg border-0 rounded-4">
+                    <div className="card-body p-5">
+                        <h2 className="text-center text-primary fw-bold mb-4">Login Sistem</h2>
+                        <form>
+                            <div className="form-floating mb-3">
+                                <input type="email" className="form-control" placeholder="Email" />
+                                <label>Email</label>
+                            </div>
+                            <div className="form-floating mb-4">
+                                <input type="password" className="form-control" placeholder="Password" />
+                                <label>Password</label>
+                            </div>
+                            <button className="btn btn-primary w-100 py-3 fw-semibold">Masuk</button>
+                        </form>
+                        <div className="text-center mt-4">
+                            <span className="text-secondary">Belum punya akun?</span>
+                            <a href="#register" className="text-decoration-none text-primary fw-semibold">
+                                {" "}
+                                Daftar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </>
+    );
+};
